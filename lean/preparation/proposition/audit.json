@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The term at summation index zero has Bernoulli number one and exponent minus two. The exponent is an integer. Total division at zero is irrelevant to the positive-axis statement.",
+      "clause": "remainder-definition",
+      "conclusion": "The Lean expression gives the remainder in equation 2.2 by subtracting the full Bernoulli truncation from hyperbolic cotangent divided by the argument.",
+      "definitions": "The outer two divisions implement hyperbolic cotangent divided by the argument. The finite sum includes both endpoints and uses even Bernoulli indices and the factorial of twice the summation index.",
+      "dependencies": "Mathlib supplies hyperbolic sine and cosine, real division and powers, Bernoulli numbers, factorials and finite sums. Even indices avoid the choice of convention for the first Bernoulli number.",
+      "hypotheses": "Positive real arguments make the argument and its hyperbolic sine nonzero. Natural truncation indices implement the nonnegative integer range.",
+      "nonvacuity": "For truncation index two the sum contains three terms and the definition applies at real argument one, where the denominators are nonzero.",
+      "quantifiers": "The remainder has one nonnegative integer index and one real argument. The sign assertions use it only at positive arguments.",
+      "scope_and_credit": "Ling Zhu uses this remainder in equation 2.2 and attributes the preceding representation to Zhen-Hang Yang. Equation 2.2 supplies the definition used in Conjecture 6.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admissible parameters are one and two. Their combined order parameter is five, so the natural-number subtractions in both derivative orders are exact across the whole range.",
+      "clause": "weight-and-parameter-range",
+      "conclusion": "The same signed and weighted remainder occurs in both derivative orders, and the pair of sign assertions is required at each permitted parameter pair.",
+      "definitions": "The weighted real function multiplies the remainder by the argument to the power m and by minus one to the power n. Its independent variable remains the argument of the original remainder.",
+      "dependencies": "The weighted function uses the Lean remainder defined immediately above it, natural powers of real numbers, and real multiplication.",
+      "hypotheses": "The integer power parameter is at least one, and the truncation index is at least two. These hypotheses apply to both sign assertions.",
+      "nonvacuity": "The parameter pair with power one and truncation index two satisfies both hypotheses and gives consecutive derivative orders three and four.",
+      "quantifiers": "Lean universally quantifies both parameters before the two sign assertions. The natural-number bounds describe exactly the integer pairs in Zhu’s conjecture.",
+      "scope_and_credit": "The signed power-weighted function and the parameter range come from Ling Zhu’s Conjecture 6.4. The fixed Trureturing result adopts the same two parameters and bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero argument is excluded by the strict hypothesis. At the least parameter pair the order is three, and the derivative order is a natural number throughout the range.",
+      "clause": "lower-order-positive",
+      "conclusion": "Lean places zero strictly below the stated iterated derivative, matching the strict positivity required at every positive real point in equation 6.12.",
+      "definitions": "The iterated derivative is with respect to the real argument of the signed power-weighted remainder. Its order is m plus twice n minus two.",
+      "dependencies": "Mathlib iterated differentiation applies to the real function formed by the weight and the remainder. The statement needs only the defined remainder and the three parameter and argument bounds.",
+      "hypotheses": "The positive real argument hypothesis is local to the derivative assertion. The global bounds one for the power and two for the truncation index both remain in force.",
+      "nonvacuity": "The real number one belongs to the positive domain. At the least parameter pair this clause requires strict positivity of the third derivative there and at all other positive points.",
+      "quantifiers": "For each allowed parameter pair, every positive real argument is quantified in the first conjunct. The derivative order depends on the pair.",
+      "scope_and_credit": "This is the first assertion of Ling Zhu’s Conjecture 6.4. The first branch of the fixed Trureturing theorem proves strict positivity over its entire parameter and argument range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero value at a positive argument would satisfy the source requirement. At the least parameter pair the tested derivative has order four, and the argument zero lies outside its tested domain.",
+      "clause": "next-order-failure",
+      "conclusion": "In classical reasoning the Lean negation is equivalent to a positive real point where the next derivative is at most zero. This is exactly the failure of strict positivity asked for by equation 6.13.",
+      "definitions": "The same signed power-weighted function is differentiated once more. The order is m plus twice n minus one, and the inner comparison is strict positivity.",
+      "dependencies": "The classical equivalence uses negation of a universal quantifier, negation of an implication, and the linear order on the reals. The Lean target states the universal negation directly.",
+      "hypotheses": "The parameters have the same inclusive lower bounds as in the first clause. Only positive real arguments participate in the negated universal statement.",
+      "nonvacuity": "Positive real arguments exist, and the outer parameter bounds admit the pair with power one and truncation index two. The fixed theorem uses a positive witness for every pair.",
+      "quantifiers": "For each permitted parameter pair, the second conjunct negates strict positivity at all positive real arguments. A witness of failure may depend on the pair.",
+      "scope_and_credit": "This is the second assertion of Ling Zhu’s Conjecture 6.4. The second branch of the fixed Trureturing theorem proves it using a strictly negative derivative value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9090331c0843ca637dd110b1f779d1b10fc20cc7543cff227056aad9c6c1190d",
+  "repository": "lean4human/L4H-20261211-005133-4BD3-PowerWeightedHyperbolicCotangentRemainderDerivativeSigns",
+  "reviewer_operation": "site-review-BMhm1Yyg4xHheUl2xpy8fUZ009MEOh1jB3XYj96Mt7E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 3467 of Zhu’s 2020 article gives Conjecture 6.4 with both inequalities and their distinct quantifiers. Equation 2.2 on page 3458 supplies its remainder. The frozen Lean statement includes the Bernoulli truncation, the signed power, both parameter bounds, and the conjunction of the two derivative assertions for every allowed pair. The positive point witnessing failure of the second inequality may vary with the parameters. The earlier degree conjectures and the neighboring derivative conjectures have separate published coordinates.",
+  "source_digest": "39cb9195116c6378c4c0b1626916869acb501ec638c9ee1ddfb616976699fb70",
+  "target_id": "proposition"
+}
