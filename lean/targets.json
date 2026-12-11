@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-005133-4BD3-PowerWeightedHyperbolicCotangentRemainderDerivativeSigns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B_j$ denote the Bernoulli numbers and let $\\coth t=\\cosh t/\\sinh t$. For every nonnegative integer $n$ and $t>0$, define\n$$\np_n(t)=\\frac{\\coth t}{t}\n-\\sum_{k=0}^{n}\\frac{2^{2k}B_{2k}}{(2k)!}\\,t^{2k-2}.\n$$\nFor integers $m\\ge 1$ and $n\\ge 2$, put $P_{m,n}(t)=(-1)^n t^m p_n(t)$. Prove that for every such pair $(m,n)$ both assertions hold.\n\n1. $P_{m,n}^{(m+2n-2)}(t)>0$ for every real $t>0$, as in (6.12).\n2. The inequality $P_{m,n}^{(m+2n-1)}(t)>0$ fails for at least one real $t>0$, as in (6.13).\n\nThe superscript in parentheses denotes the order of differentiation with respect to $t$.\n\nConjecture 6.4, p. 3467, with the definition in (2.2), p. 3458. [Ling Zhu, *Completely monotonic integer degrees for a class of special functions*, AIMS Mathematics 5(4), 3456–3471 (2020), DOI 10.3934/math.2020224](https://www.aimspress.com/article/doi/10.3934/math.2020224)",
+          "title": "Derivative signs of the power-weighted hyperbolic cotangent remainder",
+          "value": "The two consecutive derivative orders locate a loss of strict positivity for the signed, power-weighted hyperbolic cotangent remainder throughout the conjecture's parameter range."
+        },
+        "zh": {
+          "statement": "记 $B_j$ 为伯努利数，并令 $\\coth t=\\cosh t/\\sinh t$。对每个非负整数 $n$ 和实数 $t>0$，定义\n$$\np_n(t)=\\frac{\\coth t}{t}\n-\\sum_{k=0}^{n}\\frac{2^{2k}B_{2k}}{(2k)!}\\,t^{2k-2}.\n$$\n对整数 $m\\ge 1$、$n\\ge 2$，令 $P_{m,n}(t)=(-1)^n t^m p_n(t)$。证明对每一组这样的 $(m,n)$，以下两条断言均成立。\n\n1. 对每个实数 $t>0$，都有 $P_{m,n}^{(m+2n-2)}(t)>0$，见式 (6.12)。\n2. 至少存在一个实数 $t>0$，使不等式 $P_{m,n}^{(m+2n-1)}(t)>0$ 不成立，见式 (6.13)。\n\n带括号的上标表示对 $t$ 求导的阶数。\n\n原文第 3467 页猜想 6.4，余项定义见第 3458 页式 (2.2)。[Ling Zhu, *Completely monotonic integer degrees for a class of special functions*, AIMS Mathematics 5(4), 3456–3471 (2020), DOI 10.3934/math.2020224](https://www.aimspress.com/article/doi/10.3934/math.2020224)",
+          "title": "幂加权双曲余切余项的导数符号",
+          "value": "相邻两阶导数的符号刻画了带符号的幂加权双曲余切余项在猜想参数范围内失去严格正性的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ling Zhu"
+        ],
+        "locator": "Ling Zhu. Completely monotonic integer degrees for a class of special functions. AIMS Mathematics 5(4), 3456–3471 (2020). Conjecture 6.4, equations 6.12 and 6.13, page 3467. The remainder is defined in equation 2.2 on page 3458.",
+        "path": "README.md",
+        "prior_credit": "Ling Zhu posed Conjecture 6.4 in 2020. Trureturing later provided a formal proof of both derivative-sign assertions for every parameter pair in the conjecture.",
+        "revision": "5ae7f330b5ffdf2a9db9b1233426976e95b38c86",
+        "sha256": "39cb9195116c6378c4c0b1626916869acb501ec638c9ee1ddfb616976699fb70"
+      },
+      "state": "preparing",
+      "target_digest": "7aa59d8adb06cf9feb74529bd58a187297a28940c23cb35f1035dcc9d3313892"
+    }
+  }
 }
