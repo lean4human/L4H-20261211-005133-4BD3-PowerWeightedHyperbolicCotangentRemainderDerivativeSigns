@@ -24,6 +24,30 @@
           "value": "相邻两阶导数的符号刻画了带符号的幂加权双曲余切余项在猜想参数范围内失去严格正性的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest allowed pair gives derivative orders three and four. The sum includes index zero with an integer exponent of minus two. All evaluated points lie strictly above zero.",
+        "correspondence": {
+          "conclusion": "The lower derivative is strictly positive at every positive point. Strict positivity of the next derivative fails at some positive point for each permitted pair.",
+          "correspondence": "Unfolding the target exposes the remainder, the weighting, and the two derivative obligations. The second Lean conjunct is the universal negation that the paper states.",
+          "definitions": "The Lean remainder agrees with the finite Bernoulli expression on the positive real ray. The signed factor and the power of the real argument implement the same weighting.",
+          "hypotheses": "The two natural parameters with bounds one and two give exactly the stated integer ranges. Both derivative assertions use an argument on the open positive real ray.",
+          "reviewer": "site-review-BMhm1Yyg4xHheUl2xpy8fUZ009MEOh1jB3XYj96Mt7E",
+          "scope": "The review covers both clauses of Conjecture 6.4 and the definition it invokes. The positive derivative order and failure at the following order are reviewed for the full parameter range.",
+          "source_statement": "Ling Zhu, Conjecture 6.4 on page 3467, gives the two consecutive derivative signs in equations 6.12 and 6.13 and refers to the remainder in equation 2.2 on page 3458."
+        },
+        "dependencies": "Mathlib supplies Bernoulli numbers, hyperbolic functions, natural and integer powers, finite sums, factorials and iterated real derivatives. The fixed upstream theorem uses the same definitions and proposition.",
+        "domains": "The remainder index is a natural number. For the sign conjecture the power parameter is at least one and the truncation index is at least two. Differentiation is real and evaluation is at positive real arguments.",
+        "evidence": {
+          "audit_sha256": "96bf7d8a17f0d90fd09e4e044b35c3e2106eee76879c3fa8b67bcd645cc7a564",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9090331c0843ca637dd110b1f779d1b10fc20cc7543cff227056aad9c6c1190d"
+        },
+        "nonvacuity": "The smallest parameter pair and the positive real number one belong to the stated domains. The next-order assertion tests a full positive real interval for each permitted pair.",
+        "preparer": "site-publication-5ae7f330b5ffdf2a9db9b1233426976e95b38c86",
+        "reviewer": "site-review-BMhm1Yyg4xHheUl2xpy8fUZ009MEOh1jB3XYj96Mt7E",
+        "source_sha256": "39cb9195116c6378c4c0b1626916869acb501ec638c9ee1ddfb616976699fb70",
+        "target_digest": "7aa59d8adb06cf9feb74529bd58a187297a28940c23cb35f1035dcc9d3313892"
+      },
       "source": {
         "authors": [
           "Ling Zhu"
@@ -34,7 +58,7 @@
         "revision": "5ae7f330b5ffdf2a9db9b1233426976e95b38c86",
         "sha256": "39cb9195116c6378c4c0b1626916869acb501ec638c9ee1ddfb616976699fb70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7aa59d8adb06cf9feb74529bd58a187297a28940c23cb35f1035dcc9d3313892"
     }
   }
