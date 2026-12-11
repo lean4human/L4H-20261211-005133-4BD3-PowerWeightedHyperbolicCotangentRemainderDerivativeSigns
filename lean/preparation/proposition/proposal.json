@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B_j$ denote the Bernoulli numbers and let $\\coth t=\\cosh t/\\sinh t$. For every nonnegative integer $n$ and $t>0$, define\n$$\np_n(t)=\\frac{\\coth t}{t}\n-\\sum_{k=0}^{n}\\frac{2^{2k}B_{2k}}{(2k)!}\\,t^{2k-2}.\n$$",
+      "id": "remainder-definition",
+      "lean_fragment": "  let p (n : ℕ) (t : ℝ) : ℝ :=\n    Real.cosh t / Real.sinh t / t -\n      ∑ k ∈ Finset.range (n + 1),\n        (2 : ℝ) ^ (2 * k) * (bernoulli (2 * k) : ℝ) /\n          (Nat.factorial (2 * k) : ℝ) * t ^ ((2 * k : ℤ) - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $m\\ge 1$ and $n\\ge 2$, put $P_{m,n}(t)=(-1)^n t^m p_n(t)$. Prove that for every such pair $(m,n)$ both assertions hold.",
+      "id": "weight-and-parameter-range",
+      "lean_fragment": "  let P (m n : ℕ) (t : ℝ) : ℝ := (-1) ^ n * t ^ m * p n t\n  ∀ m n : ℕ, 1 ≤ m → 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $P_{m,n}^{(m+2n-2)}(t)>0$ for every real $t>0$, as in (6.12).",
+      "id": "lower-order-positive",
+      "lean_fragment": "    (∀ t : ℝ, 0 < t → 0 < iteratedDeriv (m + 2 * n - 2) (P m n) t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The inequality $P_{m,n}^{(m+2n-1)}(t)>0$ fails for at least one real $t>0$, as in (6.13).",
+      "id": "next-order-failure",
+      "lean_fragment": "    ¬ (∀ t : ℝ, 0 < t → 0 < iteratedDeriv (m + 2 * n - 1) (P m n) t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ae7f330b5ffdf2a9db9b1233426976e95b38c86",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for strict positivity of the lower derivative at all positive arguments and for failure of strict positivity somewhere at the very next order, for every allowed pair of parameters.",
+      "credit": "Ling Zhu posed Conjecture 6.4 in 2020. The remainder definition appears in the representation credited to Zhen-Hang Yang. Trureturing later supplied the formal proof of both assertions.",
+      "motivation": "Zhu uses derivative signs of a Bernoulli remainder as part of the study of completely monotonic integer degrees for remainders of the logarithm of the gamma function.",
+      "statement": "Let $B_j$ denote the Bernoulli numbers and let $\\coth t=\\cosh t/\\sinh t$. For every nonnegative integer $n$ and $t>0$, define\n$$\np_n(t)=\\frac{\\coth t}{t}\n-\\sum_{k=0}^{n}\\frac{2^{2k}B_{2k}}{(2k)!}\\,t^{2k-2}.\n$$\nFor integers $m\\ge 1$ and $n\\ge 2$, put $P_{m,n}(t)=(-1)^n t^m p_n(t)$. Prove that for every such pair $(m,n)$ both assertions hold.\n\n1. $P_{m,n}^{(m+2n-2)}(t)>0$ for every real $t>0$, as in (6.12).\n2. The inequality $P_{m,n}^{(m+2n-1)}(t)>0$ fails for at least one real $t>0$, as in (6.13).\n\nThe superscript in parentheses denotes the order of differentiation with respect to $t$.\n\nConjecture 6.4, p. 3467, with the definition in (2.2), p. 3458. [Ling Zhu, *Completely monotonic integer degrees for a class of special functions*, AIMS Mathematics 5(4), 3456–3471 (2020), DOI 10.3934/math.2020224](https://www.aimspress.com/article/doi/10.3934/math.2020224)",
+      "title": "Derivative signs of the power-weighted hyperbolic cotangent remainder"
+    },
+    "zh": {
+      "contribution": "对每组允许的整数参数，猜想断言较低阶导数在整个正实轴上严格为正，而紧接的一阶导数至少在一个正实数处失去严格正性。",
+      "credit": "Ling Zhu 于二〇二〇年提出猜想六点四。余项定义见论文援引 Zhen-Hang Yang 的表示公式。Trureturing 随后给出了两条断言的形式化证明。",
+      "motivation": "朱氏论文用伯努利余项的导数符号研究伽马函数对数的渐近余项及其完全单调整数阶。",
+      "statement": "记 $B_j$ 为伯努利数，并令 $\\coth t=\\cosh t/\\sinh t$。对每个非负整数 $n$ 和实数 $t>0$，定义\n$$\np_n(t)=\\frac{\\coth t}{t}\n-\\sum_{k=0}^{n}\\frac{2^{2k}B_{2k}}{(2k)!}\\,t^{2k-2}.\n$$\n对整数 $m\\ge 1$、$n\\ge 2$，令 $P_{m,n}(t)=(-1)^n t^m p_n(t)$。证明对每一组这样的 $(m,n)$，以下两条断言均成立。\n\n1. 对每个实数 $t>0$，都有 $P_{m,n}^{(m+2n-2)}(t)>0$，见式 (6.12)。\n2. 至少存在一个实数 $t>0$，使不等式 $P_{m,n}^{(m+2n-1)}(t)>0$ 不成立，见式 (6.13)。\n\n带括号的上标表示对 $t$ 求导的阶数。\n\n原文第 3467 页猜想 6.4，余项定义见第 3458 页式 (2.2)。[Ling Zhu, *Completely monotonic integer degrees for a class of special functions*, AIMS Mathematics 5(4), 3456–3471 (2020), DOI 10.3934/math.2020224](https://www.aimspress.com/article/doi/10.3934/math.2020224)",
+      "title": "幂加权双曲余切余项的导数符号"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-005133-4BD3-PowerWeightedHyperbolicCotangentRemainderDerivativeSigns",
+  "review_scope": {
+    "boundary_cases": "The smallest allowed pair gives derivative orders three and four. The sum includes index zero with an integer exponent of minus two. All evaluated points lie strictly above zero.",
+    "correspondence": {
+      "conclusion": "The lower derivative is strictly positive at every positive point. Strict positivity of the next derivative fails at some positive point for each permitted pair.",
+      "correspondence": "Unfolding the target exposes the remainder, the weighting, and the two derivative obligations. The second Lean conjunct is the universal negation that the paper states.",
+      "definitions": "The Lean remainder agrees with the finite Bernoulli expression on the positive real ray. The signed factor and the power of the real argument implement the same weighting.",
+      "hypotheses": "The two natural parameters with bounds one and two give exactly the stated integer ranges. Both derivative assertions use an argument on the open positive real ray.",
+      "reviewer": "site-review-BMhm1Yyg4xHheUl2xpy8fUZ009MEOh1jB3XYj96Mt7E",
+      "scope": "The review covers both clauses of Conjecture 6.4 and the definition it invokes. The positive derivative order and failure at the following order are reviewed for the full parameter range.",
+      "source_statement": "Ling Zhu, Conjecture 6.4 on page 3467, gives the two consecutive derivative signs in equations 6.12 and 6.13 and refers to the remainder in equation 2.2 on page 3458."
+    },
+    "dependencies": "Mathlib supplies Bernoulli numbers, hyperbolic functions, natural and integer powers, finite sums, factorials and iterated real derivatives. The fixed upstream theorem uses the same definitions and proposition.",
+    "domains": "The remainder index is a natural number. For the sign conjecture the power parameter is at least one and the truncation index is at least two. Differentiation is real and evaluation is at positive real arguments.",
+    "nonvacuity": "The smallest parameter pair and the positive real number one belong to the stated domains. The next-order assertion tests a full positive real interval for each permitted pair.",
+    "preparer": "site-publication-5ae7f330b5ffdf2a9db9b1233426976e95b38c86",
+    "reviewer": "site-review-BMhm1Yyg4xHheUl2xpy8fUZ009MEOh1jB3XYj96Mt7E",
+    "source_sha256": "39cb9195116c6378c4c0b1626916869acb501ec638c9ee1ddfb616976699fb70",
+    "target_digest": "7aa59d8adb06cf9feb74529bd58a187297a28940c23cb35f1035dcc9d3313892"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ling Zhu"
+    ],
+    "locator": "Ling Zhu. Completely monotonic integer degrees for a class of special functions. AIMS Mathematics 5(4), 3456–3471 (2020). Conjecture 6.4, equations 6.12 and 6.13, page 3467. The remainder is defined in equation 2.2 on page 3458.",
+    "path": "README.md",
+    "prior_credit": "Ling Zhu posed Conjecture 6.4 in 2020. Trureturing later provided a formal proof of both derivative-sign assertions for every parameter pair in the conjecture.",
+    "revision": "5ae7f330b5ffdf2a9db9b1233426976e95b38c86",
+    "sha256": "39cb9195116c6378c4c0b1626916869acb501ec638c9ee1ddfb616976699fb70"
+  },
+  "source_digest": "39cb9195116c6378c4c0b1626916869acb501ec638c9ee1ddfb616976699fb70",
+  "sources": {
+    "README.md": {
+      "sha256": "39cb9195116c6378c4c0b1626916869acb501ec638c9ee1ddfb616976699fb70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let p (n : ℕ) (t : ℝ) : ℝ :=\n    Real.cosh t / Real.sinh t / t -\n      ∑ k ∈ Finset.range (n + 1),\n        (2 : ℝ) ^ (2 * k) * (bernoulli (2 * k) : ℝ) /\n          (Nat.factorial (2 * k) : ℝ) * t ^ ((2 * k : ℤ) - 2)\n  let P (m n : ℕ) (t : ℝ) : ℝ := (-1) ^ n * t ^ m * p n t\n  ∀ m n : ℕ, 1 ≤ m → 2 ≤ n →\n    (∀ t : ℝ, 0 < t → 0 < iteratedDeriv (m + 2 * n - 2) (P m n) t) ∧\n    ¬ (∀ t : ℝ, 0 < t → 0 < iteratedDeriv (m + 2 * n - 1) (P m n) t)\n",
+    "state": "preparing",
+    "target_digest": "7aa59d8adb06cf9feb74529bd58a187297a28940c23cb35f1035dcc9d3313892"
+  },
+  "target_id": "proposition"
+}
